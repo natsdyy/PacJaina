@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090c1d">
+    <meta name="description" content="A neon PacJaina maze-chase game.">
+    <title>PacJaina — Maze Chase</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="main-menu" id="main-menu" aria-labelledby="menu-title">
+        <div class="menu-card">
+          <img class="menu-logo" src="../Asset/PacJaina/tile004.png" alt="PacJaina mascot">
+          <p class="menu-eyebrow">THE MAZE CHASE</p>
+          <h1 id="menu-title">Ready to <span>chomp?</span></h1>
+          <p class="menu-copy">Race through the maze, collect every dot, and watch out for ghosts.</p>
+          <button class="primary-button menu-start" id="start-game" type="button">
+            START GAME <span aria-hidden="true">↗</span>
+          </button>
+          <p class="menu-hint">Move with the arrow keys or WASD</p>
+        </div>
+      </section>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="PacJaina home">
+          <img class="brand-logo" src="../Asset/PacJaina/tile004.png" alt="">
+          <span>PAC<span class="brand-accent">JAINA</span></span>
+        </a>
+        <span class="edition">THE MAZE CHASE</span>
+      </header>
+
+      <section class="game-layout" aria-label="PacJaina game">
+        <div class="game-column">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">READY, PLAYER ONE?</p>
+              <h1>Chomp your way <span>to glory.</span></h1>
+            </div>
+            <button class="icon-button sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+              <span aria-hidden="true">♫</span>
+            </button>
+          </div>
+
+          <div class="scorebar" aria-label="Game statistics">
+            <div class="stat"><span class="stat-label">SCORE</span><strong id="score">000000</strong></div>
+            <div class="stat"><span class="stat-label">BEST</span><strong id="best-score">000000</strong></div>
+            <div class="stat"><span class="stat-label">LEVEL</span><strong id="level">01</strong></div>
+            <div class="stat lives-stat"><span class="stat-label">LIVES</span><strong id="lives" aria-label="3 lives">● ● ●</strong></div>
+          </div>
+
+          <div class="board-frame">
+            <canvas id="game-canvas" aria-label="PacJaina maze. Use arrow keys or WASD to move."></canvas>
+            <div class="game-overlay" id="game-overlay" hidden>
+              <span class="overlay-kicker">MAZE CLEARED</span>
+              <strong id="overlay-title">Nice chomping!</strong>
+              <span id="overlay-copy">Press enter or tap play again.</span>
+              <button id="overlay-restart" class="primary-button" type="button">PLAY AGAIN <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <p class="game-notice" id="game-notice" role="status">Collect every dot. Avoid the ghosts.</p>
+
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button type="button" data-direction="up" aria-label="Move up">↑</button>
+            <div class="control-row">
+              <button type="button" data-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-direction="right" aria-label="Move right">→</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-card mission-card">
+            <span class="panel-kicker">YOUR MISSION</span>
+            <h2>Clear the maze.<br>Keep your cool.</h2>
+            <p>Collect every glowing dot and keep one step ahead of the ghosts.</p>
+            <div class="power-up">
+              <span class="power-orb" aria-hidden="true"></span>
+              <span><strong>POWER UP</strong><small>Grab a big orb to turn the tables.</small></span>
+            </div>
+          </div>
+          <div class="panel-card controls-card">
+            <span class="panel-kicker">HOW TO PLAY</span>
+            <div class="control-hint"><span class="key-icon">↑</span><span class="key-icon">←</span><span class="key-icon">↓</span><span class="key-icon">→</span><span>Move</span></div>
+            <div class="control-hint"><span class="key-icon key-wide">W A S D</span><span>Also works</span></div>
+            <div class="control-hint"><span class="key-icon key-wide">SPACE</span><span>Pause game</span></div>
+          </div>
+          <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> Restart game</button>
+          <p class="footer-note">Made for one more round.<br><span>Watch those corners.</span></p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="./js/game.js"></script>
+  </body>
+</html>
